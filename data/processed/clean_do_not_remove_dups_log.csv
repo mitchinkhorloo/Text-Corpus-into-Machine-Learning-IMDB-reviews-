@@ -1,0 +1,5 @@
+step,docs,tokens
+raw,25000,5844680
+cleaned,25000,5869197
+min length,25000,5869197
+eng only,25000,5869197
