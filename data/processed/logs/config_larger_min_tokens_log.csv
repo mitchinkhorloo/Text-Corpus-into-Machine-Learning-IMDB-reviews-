@@ -1,0 +1,6 @@
+step,docs,tokens
+raw,25000,5844680
+cleaned,25000,5869197
+min length,24955,5868167
+exact dedup,24857,5850892
+eng only,24857,5850892

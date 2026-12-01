@@ -1,0 +1,26 @@
+input: data/raw/train-00000-of-00001.parquet
+text_col: text
+label_col: label
+output: data/processed/cleaned_remove_near_dups.parquet
+
+cleaning:
+  fix_unicode: true # fixes mojibash and other unicode converting issues
+  strip_html: true
+  urls: 0 # 0: replace | 1: delete | 2: leave_alone
+  emails: 0 # 0: replace | 1: delete | 2: leave_alone
+  normalize_whitespace: true
+  lowercase: true
+  expand_contractions: true
+  emoji: 0 # 0: replace | 1: delete | 2: leave_alone
+
+filtering:
+  min_tokens: 3 # min number of tokens that does not get filtered out per message
+  exact_dedup: true # drop exact duplicates
+  english_only: true 
+  near_dedup: true      # slow, turn on when needed
+  near_dedup_threshold: 0.8
+
+processing:
+  lemmatize: true # get list of lemmas from words (like was => be, running => run)
+  remove_stopwords: false
+  protect_negations: true
